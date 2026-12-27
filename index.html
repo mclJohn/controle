@@ -133,7 +133,7 @@
   <div id="appScreen" class="hidden max-w-6xl mx-auto px-4 py-6 md:py-8 space-y-6">
 
     <!-- CABEÇALHO -->
-    <header class="glass rounded-3xl p-4 md:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <header class="glass rounded-3xl p-4 md:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div class="flex items-center gap-3">
         <div class="w-11 h-11 rounded-2xl bg-butter text-[#0E0D11] flex items-center justify-center shrink-0">
           <i data-lucide="smile" class="w-6 h-6"></i>
@@ -145,14 +145,18 @@
       </div>
 
       <!-- ABAS -->
-      <nav class="flex items-center gap-1 bg-black/30 p-1 rounded-2xl border border-white/5 self-start md:self-auto">
-        <button data-tab="overview" class="nav-tab px-4 py-2 rounded-xl text-sm font-semibold bg-peach text-[#0E0D11] transition flex items-center gap-2">
+      <nav class="flex items-center gap-1 bg-black/30 p-1 rounded-2xl border border-white/5 overflow-x-auto">
+        <button data-tab="overview" class="nav-tab px-4 py-2 rounded-xl text-sm font-semibold bg-peach text-[#0E0D11] transition flex items-center gap-2 shrink-0">
           <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
           Visão Geral
         </button>
-        <button data-tab="card" class="nav-tab px-4 py-2 rounded-xl text-sm font-semibold text-white/60 hover:text-white transition flex items-center gap-2">
+        <button data-tab="card" class="nav-tab px-4 py-2 rounded-xl text-sm font-semibold text-white/60 hover:text-white transition flex items-center gap-2 shrink-0">
           <i data-lucide="credit-card" class="w-4 h-4"></i>
           Cartão
+        </button>
+        <button data-tab="investments" class="nav-tab px-4 py-2 rounded-xl text-sm font-semibold text-white/60 hover:text-white transition flex items-center gap-2 shrink-0">
+          <i data-lucide="piggy-bank" class="w-4 h-4"></i>
+          Investimentos
         </button>
       </nav>
 
@@ -180,7 +184,7 @@
     <!-- ABA: VISÃO GERAL -->
     <main id="tabOverview" class="space-y-6">
       <!-- CARDS DE RESUMO -->
-      <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <!-- SALÁRIO -->
         <div class="glass rounded-3xl p-5">
           <div class="flex items-center justify-between mb-3">
@@ -191,15 +195,15 @@
           </div>
           <div class="flex items-center gap-2">
             <span class="text-white/50 font-display text-lg">R$</span>
-            <input id="salaryInput" type="number" step="0.01" min="0" placeholder="0.00" class="bg-transparent font-display text-2xl font-bold text-white w-full focus:outline-none border-b border-dashed border-white/20 focus:border-peach pb-0.5" />
-            <button id="saveSalaryBtn" type="button" class="px-3 py-1.5 rounded-lg bg-lavender/20 hover:bg-lavender/30 text-lavender text-xs font-semibold transition">Salvar</button>
+            <input id="salaryInput" type="number" step="0.01" min="0" placeholder="0.00" class="bg-transparent font-display text-xl font-bold text-white w-full focus:outline-none border-b border-dashed border-white/20 focus:border-peach pb-0.5" />
+            <button id="saveSalaryBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-lavender/20 hover:bg-lavender/30 text-lavender text-xs font-semibold transition">Salvar</button>
           </div>
         </div>
 
         <!-- TOTAL GASTO -->
         <div class="glass rounded-3xl p-5">
           <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-medium text-white/60 uppercase tracking-wider">Total Gasto (c/ Cartão)</span>
+            <span class="text-xs font-medium text-white/60 uppercase tracking-wider">Total Gasto</span>
             <div class="w-8 h-8 rounded-xl bg-peach/15 text-peach flex items-center justify-center">
               <i data-lucide="shopping-bag" class="w-4 h-4"></i>
             </div>
@@ -208,19 +212,31 @@
           <div class="mt-3 h-2 w-full rounded-full bg-white/10 overflow-hidden">
             <div id="progressBar" class="h-full bg-gradient-to-r from-peach to-roseSoft rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
-          <p id="progressLabel" class="text-[11px] text-white/50 mt-1.5">0% do salário comprometido</p>
+          <p id="progressLabel" class="text-[11px] text-white/50 mt-1.5">0% do salário gasto</p>
+        </div>
+
+        <!-- GUARDADO NO MÊS -->
+        <div class="glass rounded-3xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-medium text-white/60 uppercase tracking-wider">Separado no Mês</span>
+            <div class="w-8 h-8 rounded-xl bg-mint/15 text-mint flex items-center justify-center">
+              <i data-lucide="piggy-bank" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <p id="investedMonthCardEl" class="font-display text-2xl font-bold text-mint">R$ 0,00</p>
+          <p class="text-[11px] text-white/50 mt-2">Não entra como gasto</p>
         </div>
 
         <!-- SALDO -->
         <div class="glass rounded-3xl p-5">
           <div class="flex items-center justify-between mb-3">
             <span class="text-xs font-medium text-white/60 uppercase tracking-wider">Saldo Disponível</span>
-            <div class="w-8 h-8 rounded-xl bg-mint/15 text-mint flex items-center justify-center">
+            <div class="w-8 h-8 rounded-xl bg-butter/15 text-butter flex items-center justify-center">
               <i data-lucide="sparkles" class="w-4 h-4"></i>
             </div>
           </div>
           <p id="balanceEl" class="font-display text-2xl font-bold text-mint">R$ 0,00</p>
-          <p id="balanceHint" class="text-[11px] text-white/50 mt-2">Tudo sob controle, no pressure</p>
+          <p id="balanceHint" class="text-[11px] text-white/50 mt-2">Livre após gastos e aportes</p>
         </div>
       </section>
 
@@ -420,6 +436,107 @@
         </div>
       </section>
     </main>
+
+    <!-- ABA: INVESTIMENTOS -->
+    <main id="tabInvestments" class="hidden space-y-6">
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="glass rounded-3xl p-5">
+          <span class="text-xs font-medium text-white/60 uppercase tracking-wider">Total Guardado (Acumulado)</span>
+          <p id="invTotalEl" class="font-display text-2xl font-bold text-mint mt-2">R$ 0,00</p>
+          <p class="text-[11px] text-white/50 mt-1">Soma de todos os aportes menos resgates</p>
+        </div>
+        <div class="glass rounded-3xl p-5">
+          <span class="text-xs font-medium text-white/60 uppercase tracking-wider">Aportado neste Mês</span>
+          <p id="invMonthEl" class="font-display text-2xl font-bold text-lavender mt-2">R$ 0,00</p>
+          <p class="text-[11px] text-white/50 mt-1">Descontado apenas do saldo livre</p>
+        </div>
+        <div class="glass rounded-3xl p-5">
+          <span class="text-xs font-medium text-white/60 uppercase tracking-wider">Movimentações</span>
+          <p id="invCountEl" class="font-display text-2xl font-bold text-butter mt-2">0</p>
+          <p class="text-[11px] text-white/50 mt-1">Registros salvos na nuvem</p>
+        </div>
+      </section>
+
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- FORM INVESTIMENTO -->
+        <div class="lg:col-span-5 glass rounded-3xl p-6">
+          <h2 class="font-display text-lg font-bold text-white mb-4 flex items-center gap-2">
+            <i data-lucide="piggy-bank" class="w-5 h-5 text-mint"></i>
+            Separar / Movimentar
+          </h2>
+          <form id="investmentForm" class="space-y-3.5">
+            <div>
+              <label class="block text-xs text-white/60 mb-1">Descrição</label>
+              <input id="invDesc" type="text" required placeholder="Ex.: Caixinha Nubank, Reserva, BTC..." class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-white/60 mb-1">Valor (R$)</label>
+                <input id="invAmount" type="number" step="0.01" min="0.01" required placeholder="0,00" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs text-white/60 mb-1">Data</label>
+                <input id="invDate" type="date" required class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-white/60 mb-1">Tipo</label>
+                <select id="invType" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm">
+                  <option value="aporte">Aporte (Guardar)</option>
+                  <option value="resgate">Resgate (Retirar)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs text-white/60 mb-1">Categoria</label>
+                <select id="invCategory" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm">
+                  <option value="Reserva">Reserva</option>
+                  <option value="Renda Fixa / CDI">Renda Fixa / CDI</option>
+                  <option value="Ações / FIIs">Ações / FIIs</option>
+                  <option value="Cripto">Cripto</option>
+                  <option value="Outros">Outros</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-mint hover:opacity-90 text-[#0E0D11] font-display font-bold text-sm transition cursor-pointer">
+              Registrar Movimentação
+            </button>
+          </form>
+        </div>
+
+        <!-- GRÁFICO INVESTIMENTOS -->
+        <div class="lg:col-span-7 glass rounded-3xl p-6 flex flex-col">
+          <h2 class="font-display text-lg font-bold text-white mb-4 flex items-center gap-2">
+            <i data-lucide="pie-chart" class="w-5 h-5 text-mint"></i>
+            Distribuição do que Você Guardou
+          </h2>
+          <div class="relative flex-1 min-h-[250px] flex items-center justify-center">
+            <canvas id="investmentChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- HISTÓRICO DE INVESTIMENTOS -->
+      <section class="glass rounded-3xl p-6">
+        <h2 class="font-display text-lg font-bold text-white mb-4">Histórico de Aportes e Resgates</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead>
+              <tr class="text-xs text-white/40 border-b border-white/10">
+                <th class="pb-3 font-medium">Descrição</th>
+                <th class="pb-3 font-medium">Categoria</th>
+                <th class="pb-3 font-medium">Tipo</th>
+                <th class="pb-3 font-medium">Data</th>
+                <th class="pb-3 font-medium text-right">Valor</th>
+                <th class="pb-3 font-medium text-right">Ação</th>
+              </tr>
+            </thead>
+            <tbody id="investmentsTableBody" class="divide-y divide-white/5"></tbody>
+          </table>
+          <p id="emptyInvestmentsMsg" class="hidden text-center text-sm text-white/40 py-8">Nenhum investimento ou reserva registrada ainda.</p>
+        </div>
+      </section>
+    </main>
   </div>
 
   <!-- FIREBASE + LÓGICA DO APP -->
@@ -463,7 +580,7 @@
     const db = getFirestore(app);
     const googleProvider = new GoogleAuthProvider();
 
-    // Garante auto-login persistente no navegador/aparelho
+    // Auto-login persistente
     setPersistence(auth, browserLocalPersistence).catch(console.error);
 
     // Estado da aplicação
@@ -472,14 +589,16 @@
     let currentSalary = 0;
     let expenses = [];
     let installments = [];
+    let investments = [];
     let chartMode = 'doughnut';
     let mainChart = null;
     let projectionChart = null;
+    let investmentChart = null;
     let authMode = 'login';
 
     const quotes = [
-      '"I got my peaches out in Georgia... e meu dinheiro sobrando no fim do mês."',
-      '"Baby, you should go and love yourself — e respeitar seu limite também."',
+      '"I got my peaches out in Georgia... e meu dinheiro guardado rendendo no fim do mês."',
+      '"Baby, you should go and love yourself — e separar sua reserva primeiro."',
       '"No pressure, só controle e tranquilidade até o próximo salário."',
       '"Intentions: gastar com propósito e guardar pro que importa."',
       '"Justice pro seu bolso no fechamento do mês."'
@@ -493,6 +612,14 @@
       'Saúde': '#86EFAC',
       'Compras': '#93C5FD',
       'Outros': '#A1A1AA'
+    };
+
+    const invCategoryColors = {
+      'Reserva': '#86EFAC',
+      'Renda Fixa / CDI': '#C4B5FD',
+      'Ações / FIIs': '#FDBA94',
+      'Cripto': '#FDE047',
+      'Outros': '#93C5FD'
     };
 
     // Helpers
@@ -546,8 +673,10 @@
     }
 
     // Inicializa inputs de data/mês
+    const todayStr = new Date().toISOString().split('T')[0];
     document.getElementById('monthPicker').value = currentMonth;
-    document.getElementById('expDate').value = new Date().toISOString().split('T')[0];
+    document.getElementById('expDate').value = todayStr;
+    document.getElementById('invDate').value = todayStr;
     document.getElementById('instFirstMonth').value = currentMonth;
     document.getElementById('jbQuote').textContent = quotes[Math.floor(Math.random() * quotes.length)];
 
@@ -624,7 +753,7 @@
       return 'Erro ao autenticar. Verifique os dados e tente novamente.';
     }
 
-    // Monitora estado de login (auto-login)
+    // Monitora estado de login
     onAuthStateChanged(auth, async (user) => {
       document.getElementById('loadingScreen').classList.add('hidden');
       if (user) {
@@ -648,21 +777,24 @@
       try {
         const uid = currentUser.uid;
         // 1. Salário do mês
-        const salaryRef = doc(db, 'users', uid, 'salaries', currentMonth);
-        const salarySnap = await getDoc(salaryRef);
+        const salarySnap = await getDoc(doc(db, 'users', uid, 'salaries', currentMonth));
         currentSalary = salarySnap.exists() ? Number(salarySnap.data().amount || 0) : 0;
         document.getElementById('salaryInput').value = currentSalary ? currentSalary.toFixed(2) : '';
 
         // 2. Gastos à vista do mês
-        const expRef = collection(db, 'users', uid, 'expenses');
-        const expQuery = query(expRef, where('monthKey', '==', currentMonth));
+        const expQuery = query(collection(db, 'users', uid, 'expenses'), where('monthKey', '==', currentMonth));
         const expSnap = await getDocs(expQuery);
         expenses = expSnap.docs.map(d => ({ id: d.id, ...d.data() }));
 
-        // 3. Todos os parcelamentos do usuário
-        const instRef = collection(db, 'users', uid, 'installments');
-        const instSnap = await getDocs(instRef);
+        // 3. Parcelamentos
+        const instSnap = await getDocs(collection(db, 'users', uid, 'installments'));
         installments = instSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+        // 4. Investimentos (todos para manter o saldo acumulado)
+        const invSnap = await getDocs(collection(db, 'users', uid, 'investments'));
+        investments = invSnap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
         setSyncText('Nuvem ativa');
         renderAll();
@@ -750,6 +882,32 @@
       }
     });
 
+    // Adicionar investimento (aporte / resgate)
+    document.getElementById('investmentForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const desc = document.getElementById('invDesc').value.trim();
+      const amount = parseFloat(document.getElementById('invAmount').value);
+      const date = document.getElementById('invDate').value;
+      const type = document.getElementById('invType').value;
+      const category = document.getElementById('invCategory').value;
+      const monthKey = date.slice(0, 7);
+
+      setSyncText('Salvando...');
+      try {
+        const docData = { desc, amount, date, type, category, monthKey, createdAt: Date.now() };
+        const docRef = await addDoc(collection(db, 'users', currentUser.uid, 'investments'), docData);
+        investments.unshift({ id: docRef.id, ...docData });
+        e.target.reset();
+        document.getElementById('invDate').value = new Date().toISOString().split('T')[0];
+        setSyncText('Salvo em Investimentos');
+        renderAll();
+      } catch (err) {
+        console.error(err);
+        setSyncText('Erro ao salvar', true);
+      }
+    });
+
     // Trocar mês
     document.getElementById('monthPicker').addEventListener('change', (e) => {
       currentMonth = e.target.value;
@@ -761,12 +919,14 @@
       btn.addEventListener('click', () => {
         const target = btn.dataset.tab;
         document.querySelectorAll('.nav-tab').forEach(b => {
-          b.className = 'nav-tab px-4 py-2 rounded-xl text-sm font-semibold text-white/60 hover:text-white transition flex items-center gap-2';
+          b.className = 'nav-tab px-4 py-2 rounded-xl text-sm font-semibold text-white/60 hover:text-white transition flex items-center gap-2 shrink-0';
         });
-        btn.className = 'nav-tab px-4 py-2 rounded-xl text-sm font-semibold bg-peach text-[#0E0D11] transition flex items-center gap-2';
+        btn.className = 'nav-tab px-4 py-2 rounded-xl text-sm font-semibold bg-peach text-[#0E0D11] transition flex items-center gap-2 shrink-0';
         document.getElementById('tabOverview').classList.toggle('hidden', target !== 'overview');
         document.getElementById('tabCard').classList.toggle('hidden', target !== 'card');
+        document.getElementById('tabInvestments').classList.toggle('hidden', target !== 'investments');
         if (target === 'card') renderCardTab();
+        if (target === 'investments') renderInvestmentsTab();
       });
     });
 
@@ -790,7 +950,7 @@
 
     // Exportar CSV
     document.getElementById('exportCsvBtn').addEventListener('click', () => {
-      const allItems = getCombinedMonthItems();
+      const allItems = getCombinedMonthExpenses();
       if (!allItems.length) return alert('Não há gastos neste mês para exportar.');
       let csv = 'Descricao,Categoria,Data,Tipo,Valor\n';
       allItems.forEach(item => {
@@ -805,8 +965,8 @@
       URL.revokeObjectURL(url);
     });
 
-    // Combina gastos à vista + parcelas que caem no mês
-    function getCombinedMonthItems() {
+    // Combina apenas gastos reais (à vista + parcelas do cartão)
+    function getCombinedMonthExpenses() {
       const list = expenses.map(e => ({
         id: e.id,
         desc: e.desc,
@@ -834,32 +994,41 @@
       return list;
     }
 
+    function getMonthNetInvested() {
+      return investments
+        .filter(i => i.monthKey === currentMonth)
+        .reduce((sum, i) => sum + (i.type === 'resgate' ? -Number(i.amount) : Number(i.amount)), 0);
+    }
+
     function renderAll() {
       renderOverview();
       renderCardTab();
+      renderInvestmentsTab();
     }
 
     function renderOverview() {
-      const allItems = getCombinedMonthItems();
-      const totalSpent = allItems.reduce((sum, i) => sum + i.amount, 0);
-      const balance = currentSalary - totalSpent;
+      const allExpenses = getCombinedMonthExpenses();
+      const totalSpent = allExpenses.reduce((sum, i) => sum + i.amount, 0);
+      const monthInvested = getMonthNetInvested();
+      const balance = currentSalary - totalSpent - monthInvested;
       const pct = currentSalary > 0 ? Math.min(100, Math.round((totalSpent / currentSalary) * 100)) : 0;
 
       document.getElementById('totalSpentEl').textContent = formatBRL(totalSpent);
+      document.getElementById('investedMonthCardEl').textContent = formatBRL(monthInvested);
       document.getElementById('progressBar').style.width = `${pct}%`;
-      document.getElementById('progressLabel').textContent = `${pct}% do salário comprometido`;
+      document.getElementById('progressLabel').textContent = `${pct}% do salário gasto`;
 
       const balEl = document.getElementById('balanceEl');
       balEl.textContent = formatBRL(balance);
       balEl.className = `font-display text-2xl font-bold ${balance >= 0 ? 'text-mint' : 'text-roseSoft'}`;
       document.getElementById('balanceHint').textContent = balance >= 0
-        ? 'Tudo sob controle, no pressure'
+        ? 'Livre após gastos e aportes'
         : 'Atenção: você passou do salário neste mês';
 
       // Filtro da tabela
       const search = document.getElementById('searchInput').value.toLowerCase();
       const catFilter = document.getElementById('filterCategory').value;
-      const filtered = allItems.filter(i => {
+      const filtered = allExpenses.filter(i => {
         const matchSearch = i.desc.toLowerCase().includes(search);
         const matchCat = catFilter === 'Todos' || i.category === catFilter;
         return matchSearch && matchCat;
@@ -900,17 +1069,17 @@
         });
       });
 
-      renderMainChart(allItems, totalSpent, balance);
+      renderMainChart(allExpenses, totalSpent, monthInvested, balance);
       lucide.createIcons();
     }
 
-    function renderMainChart(allItems, totalSpent, balance) {
+    function renderMainChart(allExpenses, totalSpent, monthInvested, balance) {
       const ctx = document.getElementById('mainChart').getContext('2d');
       if (mainChart) mainChart.destroy();
 
       if (chartMode === 'doughnut') {
         const totals = {};
-        allItems.forEach(i => {
+        allExpenses.forEach(i => {
           totals[i.category] = (totals[i.category] || 0) + i.amount;
         });
         const labels = Object.keys(totals);
@@ -938,11 +1107,11 @@
         mainChart = new Chart(ctx, {
           type: 'bar',
           data: {
-            labels: ['Salário', 'Gasto Total', 'Saldo'],
+            labels: ['Salário', 'Gastos', 'Guardado', 'Saldo'],
             datasets: [{
               label: 'R$',
-              data: [currentSalary, totalSpent, Math.max(0, balance)],
-              backgroundColor: ['#C4B5FD', '#FDBA94', balance >= 0 ? '#86EFAC' : '#FDA4AF'],
+              data: [currentSalary, totalSpent, Math.max(0, monthInvested), Math.max(0, balance)],
+              backgroundColor: ['#C4B5FD', '#FDBA94', '#86EFAC', balance >= 0 ? '#FDE047' : '#FDA4AF'],
               borderRadius: 10
             }]
           },
@@ -1004,7 +1173,6 @@
       document.getElementById('cardMonthTotal').textContent = formatBRL(monthTotal);
       document.getElementById('cardFutureTotal').textContent = formatBRL(futureTotal);
 
-      // Projeção 12 meses
       const projLabels = [];
       const projData = [];
       for (let i = 0; i < 12; i++) {
@@ -1040,6 +1208,89 @@
           scales: {
             y: { ticks: { color: '#A1A1AA' }, grid: { color: 'rgba(255,255,255,0.06)' } },
             x: { ticks: { color: '#D4D0DC' }, grid: { display: false } }
+          }
+        }
+      });
+
+      lucide.createIcons();
+    }
+
+    function renderInvestmentsTab() {
+      const totalAccumulated = investments.reduce(
+        (sum, i) => sum + (i.type === 'resgate' ? -Number(i.amount) : Number(i.amount)),
+        0
+      );
+      const monthTotal = getMonthNetInvested();
+
+      document.getElementById('invTotalEl').textContent = formatBRL(totalAccumulated);
+      document.getElementById('invMonthEl').textContent = formatBRL(monthTotal);
+      document.getElementById('invCountEl').textContent = investments.length;
+
+      const tbody = document.getElementById('investmentsTableBody');
+      tbody.innerHTML = '';
+      document.getElementById('emptyInvestmentsMsg').classList.toggle('hidden', investments.length > 0);
+
+      investments.forEach(inv => {
+        const isResgate = inv.type === 'resgate';
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-white/[0.03] transition';
+        tr.innerHTML = `
+          <td class="py-3 pr-3 font-medium text-white">${inv.desc}</td>
+          <td class="py-3 pr-3 text-white/70">${inv.category}</td>
+          <td class="py-3 pr-3">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${isResgate ? 'bg-roseSoft/15 text-roseSoft' : 'bg-mint/15 text-mint'}">
+              ${isResgate ? 'Resgate' : 'Aporte'}
+            </span>
+          </td>
+          <td class="py-3 pr-3 text-white/50 text-xs">${formatDateBR(inv.date)}</td>
+          <td class="py-3 pr-3 text-right font-display font-semibold ${isResgate ? 'text-roseSoft' : 'text-mint'}">
+            ${isResgate ? '-' : '+'}${formatBRL(inv.amount)}
+          </td>
+          <td class="py-3 text-right">
+            <button data-del-inv="${inv.id}" class="text-white/40 hover:text-roseSoft transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll('[data-del-inv]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          if (!confirm('Excluir esta movimentação?')) return;
+          const id = btn.dataset.delInv;
+          await deleteDoc(doc(db, 'users', currentUser.uid, 'investments', id));
+          investments = investments.filter(i => i.id !== id);
+          renderAll();
+        });
+      });
+
+      // Gráfico de distribuição por categoria
+      const totals = {};
+      investments.forEach(i => {
+        const val = i.type === 'resgate' ? -Number(i.amount) : Number(i.amount);
+        totals[i.category] = (totals[i.category] || 0) + val;
+      });
+      const positiveEntries = Object.entries(totals).filter(([, v]) => v > 0);
+      const labels = positiveEntries.map(([k]) => k);
+      const data = positiveEntries.map(([, v]) => v);
+
+      const iCtx = document.getElementById('investmentChart').getContext('2d');
+      if (investmentChart) investmentChart.destroy();
+      investmentChart = new Chart(iCtx, {
+        type: 'doughnut',
+        data: {
+          labels: labels.length ? labels : ['Sem aportes'],
+          datasets: [{
+            data: data.length ? data : [1],
+            backgroundColor: labels.length ? labels.map(l => invCategoryColors[l] || '#86EFAC') : ['rgba(255,255,255,0.08)'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '66%',
+          plugins: {
+            legend: { position: 'bottom', labels: { color: '#D4D0DC', boxWidth: 12, padding: 14 } }
           }
         }
       });
