@@ -55,7 +55,7 @@
       border-color: rgba(253, 186, 148, 0.26);
     }
     .input-dark {
-      background: rgba(14, 13, 17, 0.8);
+      background: rgba(14, 13, 17, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.12);
       color: #F4F2F7;
     }
@@ -129,6 +129,25 @@
     </div>
   </div>
 
+  <!-- MODAL DE EDIÇÃO -->
+  <div id="editModal" class="hidden fixed inset-0 z-40 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass w-full max-w-md rounded-3xl p-6 shadow-2xl border-peach/30">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="editModalTitle" class="font-display text-lg font-bold text-white">Editar Lançamento</h3>
+        <button id="closeEditModal" type="button" class="text-white/50 hover:text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="editModalForm" class="space-y-3.5">
+        <div id="editModalFields" class="space-y-3.5"></div>
+        <div class="flex gap-2 pt-2">
+          <button id="cancelEditBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white/70 text-sm font-medium transition">Cancelar</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-peach hover:opacity-90 text-[#0E0D11] font-display font-bold text-sm transition cursor-pointer">Salvar alterações</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- APP PRINCIPAL -->
   <div id="appScreen" class="hidden max-w-6xl mx-auto px-4 py-6 md:py-8 space-y-6">
 
@@ -146,17 +165,21 @@
 
       <!-- ABAS -->
       <nav class="flex items-center gap-1 bg-black/30 p-1 rounded-2xl border border-white/5 overflow-x-auto">
-        <button data-tab="overview" class="nav-tab px-4 py-2 rounded-xl text-sm font-semibold bg-peach text-[#0E0D11] transition flex items-center gap-2 shrink-0">
+        <button data-tab="overview" class="nav-tab px-3.5 py-2 rounded-xl text-sm font-semibold bg-peach text-[#0E0D11] transition flex items-center gap-1.5 shrink-0">
           <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
           Visão Geral
         </button>
-        <button data-tab="card" class="nav-tab px-4 py-2 rounded-xl text-sm font-semibold text-white/60 hover:text-white transition flex items-center gap-2 shrink-0">
+        <button data-tab="card" class="nav-tab px-3.5 py-2 rounded-xl text-sm font-semibold text-white/60 hover:text-white transition flex items-center gap-1.5 shrink-0">
           <i data-lucide="credit-card" class="w-4 h-4"></i>
           Cartão
         </button>
-        <button data-tab="investments" class="nav-tab px-4 py-2 rounded-xl text-sm font-semibold text-white/60 hover:text-white transition flex items-center gap-2 shrink-0">
+        <button data-tab="investments" class="nav-tab px-3.5 py-2 rounded-xl text-sm font-semibold text-white/60 hover:text-white transition flex items-center gap-1.5 shrink-0">
           <i data-lucide="piggy-bank" class="w-4 h-4"></i>
           Investimentos
+        </button>
+        <button data-tab="goals" class="nav-tab px-3.5 py-2 rounded-xl text-sm font-semibold text-white/60 hover:text-white transition flex items-center gap-1.5 shrink-0">
+          <i data-lucide="target" class="w-4 h-4"></i>
+          Metas
         </button>
       </nav>
 
@@ -185,18 +208,29 @@
     <main id="tabOverview" class="space-y-6">
       <!-- CARDS DE RESUMO -->
       <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- SALÁRIO -->
+        <!-- SALÁRIO + RENDA EXTRA -->
         <div class="glass rounded-3xl p-5">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-medium text-white/60 uppercase tracking-wider">Salário do Mês</span>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-medium text-white/60 uppercase tracking-wider">Entradas do Mês</span>
             <div class="w-8 h-8 rounded-xl bg-lavender/15 text-lavender flex items-center justify-center">
               <i data-lucide="wallet" class="w-4 h-4"></i>
             </div>
           </div>
-          <div class="flex items-center gap-2">
-            <span class="text-white/50 font-display text-lg">R$</span>
-            <input id="salaryInput" type="number" step="0.01" min="0" placeholder="0.00" class="bg-transparent font-display text-xl font-bold text-white w-full focus:outline-none border-b border-dashed border-white/20 focus:border-peach pb-0.5" />
-            <button id="saveSalaryBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-lavender/20 hover:bg-lavender/30 text-lavender text-xs font-semibold transition">Salvar</button>
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-1.5 text-xs text-white/50">
+              <span class="w-12">Fixo:</span>
+              <span>R$</span>
+              <input id="salaryInput" type="number" step="0.01" min="0" placeholder="0.00" class="bg-transparent font-display text-base font-bold text-white w-full focus:outline-none border-b border-dashed border-white/20 focus:border-peach" />
+            </div>
+            <div class="flex items-center gap-1.5 text-xs text-white/50">
+              <span class="w-12">Extra:</span>
+              <span>R$</span>
+              <input id="extraInput" type="number" step="0.01" min="0" placeholder="0.00" class="bg-transparent font-display text-base font-bold text-mint w-full focus:outline-none border-b border-dashed border-white/20 focus:border-mint" />
+            </div>
+          </div>
+          <div class="flex items-center justify-between mt-3 pt-2 border-t border-white/5">
+            <span id="totalIncomeLabel" class="text-[11px] font-semibold text-lavender">Total: R$ 0,00</span>
+            <button id="saveSalaryBtn" type="button" class="px-2.5 py-1 rounded-lg bg-lavender/20 hover:bg-lavender/30 text-lavender text-xs font-semibold transition">Salvar</button>
           </div>
         </div>
 
@@ -212,7 +246,7 @@
           <div class="mt-3 h-2 w-full rounded-full bg-white/10 overflow-hidden">
             <div id="progressBar" class="h-full bg-gradient-to-r from-peach to-roseSoft rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
-          <p id="progressLabel" class="text-[11px] text-white/50 mt-1.5">0% do salário gasto</p>
+          <p id="progressLabel" class="text-[11px] text-white/50 mt-1.5">0% das entradas gastas</p>
         </div>
 
         <!-- GUARDADO NO MÊS -->
@@ -329,7 +363,7 @@
                 <th class="pb-3 font-medium">Categoria</th>
                 <th class="pb-3 font-medium">Data</th>
                 <th class="pb-3 font-medium text-right">Valor</th>
-                <th class="pb-3 font-medium text-right">Ação</th>
+                <th class="pb-3 font-medium text-right">Ações</th>
               </tr>
             </thead>
             <tbody id="expensesTableBody" class="divide-y divide-white/5"></tbody>
@@ -427,7 +461,7 @@
                 <th class="pb-3 font-medium">Parcela</th>
                 <th class="pb-3 font-medium">Início</th>
                 <th class="pb-3 font-medium text-right">Total</th>
-                <th class="pb-3 font-medium text-right">Ação</th>
+                <th class="pb-3 font-medium text-right">Ações</th>
               </tr>
             </thead>
             <tbody id="installmentsTableBody" class="divide-y divide-white/5"></tbody>
@@ -528,12 +562,81 @@
                 <th class="pb-3 font-medium">Tipo</th>
                 <th class="pb-3 font-medium">Data</th>
                 <th class="pb-3 font-medium text-right">Valor</th>
-                <th class="pb-3 font-medium text-right">Ação</th>
+                <th class="pb-3 font-medium text-right">Ações</th>
               </tr>
             </thead>
             <tbody id="investmentsTableBody" class="divide-y divide-white/5"></tbody>
           </table>
           <p id="emptyInvestmentsMsg" class="hidden text-center text-sm text-white/40 py-8">Nenhum investimento ou reserva registrada ainda.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ABA: METAS & COMPRAS PREVISTAS -->
+    <main id="tabGoals" class="hidden space-y-6">
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="glass rounded-3xl p-5">
+          <span class="text-xs font-medium text-white/60 uppercase tracking-wider">Total em Metas</span>
+          <p id="goalsTotalTargetEl" class="font-display text-2xl font-bold text-peach mt-2">R$ 0,00</p>
+          <p class="text-[11px] text-white/50 mt-1">Soma dos objetivos cadastrados</p>
+        </div>
+        <div class="glass rounded-3xl p-5">
+          <span class="text-xs font-medium text-white/60 uppercase tracking-wider">Já Juntado</span>
+          <p id="goalsTotalSavedEl" class="font-display text-2xl font-bold text-mint mt-2">R$ 0,00</p>
+          <p id="goalsProgressTextEl" class="text-[11px] text-white/50 mt-1">0% concluído</p>
+        </div>
+        <div class="glass rounded-3xl p-5">
+          <span class="text-xs font-medium text-white/60 uppercase tracking-wider">Falta Juntar</span>
+          <p id="goalsRemainingEl" class="font-display text-2xl font-bold text-lavender mt-2">R$ 0,00</p>
+          <p id="goalsCountEl" class="text-[11px] text-white/50 mt-1">0 metas ativas</p>
+        </div>
+      </section>
+
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- FORM META -->
+        <div class="lg:col-span-4 glass rounded-3xl p-6 h-fit">
+          <h2 class="font-display text-lg font-bold text-white mb-4 flex items-center gap-2">
+            <i data-lucide="target" class="w-5 h-5 text-peach"></i>
+            Nova Meta / Compra Prevista
+          </h2>
+          <form id="goalForm" class="space-y-3.5">
+            <div>
+              <label class="block text-xs text-white/60 mb-1">O que você quer alcançar/comprar?</label>
+              <input id="goalTitle" type="text" required placeholder="Ex.: Viagem, Celular novo, Reserva..." class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs text-white/60 mb-1">Tipo</label>
+              <select id="goalType" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm">
+                <option value="meta">Meta (Juntar dinheiro)</option>
+                <option value="compra">Compra Prevista do Ano</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-white/60 mb-1">Valor Alvo (R$)</label>
+                <input id="goalTarget" type="number" step="0.01" min="0.01" required placeholder="0,00" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs text-white/60 mb-1">Já tenho (R$)</label>
+                <input id="goalSaved" type="number" step="0.01" min="0" value="0" placeholder="0,00" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs text-white/60 mb-1">Prazo (opcional)</label>
+              <input id="goalDeadline" type="month" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-peach to-butter text-[#0E0D11] font-display font-bold text-sm transition cursor-pointer">
+              Criar Meta
+            </button>
+          </form>
+        </div>
+
+        <!-- LISTA DE CARDS DE METAS -->
+        <div class="lg:col-span-8 space-y-4">
+          <div id="goalsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          <div id="emptyGoalsMsg" class="hidden glass rounded-3xl p-10 text-center text-sm text-white/40">
+            Nenhuma meta ou compra prevista cadastrada ainda. Comece adicionando ao lado!
+          </div>
         </div>
       </section>
     </main>
@@ -558,6 +661,7 @@
       doc,
       setDoc,
       getDoc,
+      updateDoc,
       collection,
       addDoc,
       deleteDoc,
@@ -587,14 +691,17 @@
     let currentUser = null;
     let currentMonth = getCurrentMonthKey();
     let currentSalary = 0;
+    let currentExtra = 0;
     let expenses = [];
     let installments = [];
     let investments = [];
+    let goals = [];
     let chartMode = 'doughnut';
     let mainChart = null;
     let projectionChart = null;
     let investmentChart = null;
     let authMode = 'login';
+    let editSubmitHandler = null;
 
     const quotes = [
       '"I got my peaches out in Georgia... e meu dinheiro guardado rendendo no fim do mês."',
@@ -651,6 +758,7 @@
     }
 
     function formatMonthLabel(monthKey) {
+      if (!monthKey) return '';
       const [y, m] = monthKey.split('-').map(Number);
       const months = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
       return `${months[m - 1]}/${String(y).slice(2)}`;
@@ -661,6 +769,43 @@
       el.className = `text-[11px] flex items-center gap-1 shrink-0 ${isError ? 'text-roseSoft' : 'text-mint'}`;
       el.innerHTML = `<i data-lucide="${isError ? 'cloud-off' : 'cloud'}" class="w-3.5 h-3.5"></i> ${text}`;
       lucide.createIcons();
+    }
+
+    // Modal de edição genérico
+    const editModal = document.getElementById('editModal');
+    const editModalTitle = document.getElementById('editModalTitle');
+    const editModalFields = document.getElementById('editModalFields');
+    const editModalForm = document.getElementById('editModalForm');
+
+    function openEditModal(title, fieldsHtml, onSubmit) {
+      editModalTitle.textContent = title;
+      editModalFields.innerHTML = fieldsHtml;
+      editSubmitHandler = onSubmit;
+      editModal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeEditModal() {
+      editModal.classList.add('hidden');
+      editSubmitHandler = null;
+    }
+
+    document.getElementById('closeEditModal').addEventListener('click', closeEditModal);
+    document.getElementById('cancelEditBtn').addEventListener('click', closeEditModal);
+    editModal.addEventListener('click', (e) => {
+      if (e.target === editModal) closeEditModal();
+    });
+
+    editModalForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (editSubmitHandler) {
+        await editSubmitHandler(new FormData(editModalForm));
+      }
+      closeEditModal();
+    });
+
+    function buildCategoryOptions(selected, list = ['Alimentação', 'Moradia', 'Transporte', 'Lazer', 'Saúde', 'Compras', 'Outros']) {
+      return list.map(c => `<option value="${c}" ${c === selected ? 'selected' : ''}>${c}</option>`).join('');
     }
 
     // Popula select de parcelas (1x a 24x)
@@ -776,25 +921,36 @@
       setSyncText('Sincronizando...');
       try {
         const uid = currentUser.uid;
-        // 1. Salário do mês
+        // 1. Salário fixo + Renda extra
         const salarySnap = await getDoc(doc(db, 'users', uid, 'salaries', currentMonth));
-        currentSalary = salarySnap.exists() ? Number(salarySnap.data().amount || 0) : 0;
+        const sData = salarySnap.exists() ? salarySnap.data() : {};
+        currentSalary = Number(sData.amount || 0);
+        currentExtra = Number(sData.extra || 0);
         document.getElementById('salaryInput').value = currentSalary ? currentSalary.toFixed(2) : '';
+        document.getElementById('extraInput').value = currentExtra ? currentExtra.toFixed(2) : '';
 
         // 2. Gastos à vista do mês
         const expQuery = query(collection(db, 'users', uid, 'expenses'), where('monthKey', '==', currentMonth));
         const expSnap = await getDocs(expQuery);
-        expenses = expSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        expenses = expSnap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
         // 3. Parcelamentos
         const instSnap = await getDocs(collection(db, 'users', uid, 'installments'));
         installments = instSnap.docs.map(d => ({ id: d.id, ...d.data() }));
 
-        // 4. Investimentos (todos para manter o saldo acumulado)
+        // 4. Investimentos
         const invSnap = await getDocs(collection(db, 'users', uid, 'investments'));
         investments = invSnap.docs
           .map(d => ({ id: d.id, ...d.data() }))
           .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+        // 5. Metas & Compras Previstas
+        const goalsSnap = await getDocs(collection(db, 'users', uid, 'goals'));
+        goals = goalsSnap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => Number(a.done || false) - Number(b.done || false));
 
         setSyncText('Nuvem ativa');
         renderAll();
@@ -804,15 +960,17 @@
       }
     }
 
-    // Salvar salário
+    // Salvar salário fixo + renda extra
     document.getElementById('saveSalaryBtn').addEventListener('click', async () => {
       if (!currentUser) return;
-      const val = parseFloat(document.getElementById('salaryInput').value) || 0;
+      const amount = parseFloat(document.getElementById('salaryInput').value) || 0;
+      const extra = parseFloat(document.getElementById('extraInput').value) || 0;
       setSyncText('Salvando...');
       try {
-        await setDoc(doc(db, 'users', currentUser.uid, 'salaries', currentMonth), { amount: val });
-        currentSalary = val;
-        setSyncText('Salário salvo');
+        await setDoc(doc(db, 'users', currentUser.uid, 'salaries', currentMonth), { amount, extra });
+        currentSalary = amount;
+        currentExtra = extra;
+        setSyncText('Entradas salvas');
         renderOverview();
       } catch (err) {
         console.error(err);
@@ -835,7 +993,7 @@
         const docData = { desc, amount, date, category, monthKey, createdAt: Date.now() };
         const docRef = await addDoc(collection(db, 'users', currentUser.uid, 'expenses'), docData);
         if (monthKey === currentMonth) {
-          expenses.push({ id: docRef.id, ...docData });
+          expenses.unshift({ id: docRef.id, ...docData });
         }
         e.target.reset();
         document.getElementById('expDate').value = new Date().toISOString().split('T')[0];
@@ -882,7 +1040,7 @@
       }
     });
 
-    // Adicionar investimento (aporte / resgate)
+    // Adicionar investimento
     document.getElementById('investmentForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!currentUser) return;
@@ -908,6 +1066,39 @@
       }
     });
 
+    // Adicionar meta
+    document.getElementById('goalForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const title = document.getElementById('goalTitle').value.trim();
+      const type = document.getElementById('goalType').value;
+      const targetAmount = parseFloat(document.getElementById('goalTarget').value);
+      const savedAmount = parseFloat(document.getElementById('goalSaved').value) || 0;
+      const deadline = document.getElementById('goalDeadline').value || '';
+
+      setSyncText('Salvando...');
+      try {
+        const docData = {
+          title,
+          type,
+          targetAmount,
+          savedAmount,
+          deadline,
+          done: savedAmount >= targetAmount,
+          createdAt: Date.now()
+        };
+        const docRef = await addDoc(collection(db, 'users', currentUser.uid, 'goals'), docData);
+        goals.unshift({ id: docRef.id, ...docData });
+        e.target.reset();
+        document.getElementById('goalSaved').value = '0';
+        setSyncText('Meta salva');
+        renderGoalsTab();
+      } catch (err) {
+        console.error(err);
+        setSyncText('Erro ao salvar', true);
+      }
+    });
+
     // Trocar mês
     document.getElementById('monthPicker').addEventListener('change', (e) => {
       currentMonth = e.target.value;
@@ -919,14 +1110,16 @@
       btn.addEventListener('click', () => {
         const target = btn.dataset.tab;
         document.querySelectorAll('.nav-tab').forEach(b => {
-          b.className = 'nav-tab px-4 py-2 rounded-xl text-sm font-semibold text-white/60 hover:text-white transition flex items-center gap-2 shrink-0';
+          b.className = 'nav-tab px-3.5 py-2 rounded-xl text-sm font-semibold text-white/60 hover:text-white transition flex items-center gap-1.5 shrink-0';
         });
-        btn.className = 'nav-tab px-4 py-2 rounded-xl text-sm font-semibold bg-peach text-[#0E0D11] transition flex items-center gap-2 shrink-0';
+        btn.className = 'nav-tab px-3.5 py-2 rounded-xl text-sm font-semibold bg-peach text-[#0E0D11] transition flex items-center gap-1.5 shrink-0';
         document.getElementById('tabOverview').classList.toggle('hidden', target !== 'overview');
         document.getElementById('tabCard').classList.toggle('hidden', target !== 'card');
         document.getElementById('tabInvestments').classList.toggle('hidden', target !== 'investments');
+        document.getElementById('tabGoals').classList.toggle('hidden', target !== 'goals');
         if (target === 'card') renderCardTab();
         if (target === 'investments') renderInvestmentsTab();
+        if (target === 'goals') renderGoalsTab();
       });
     });
 
@@ -965,13 +1158,13 @@
       URL.revokeObjectURL(url);
     });
 
-    // Combina apenas gastos reais (à vista + parcelas do cartão)
     function getCombinedMonthExpenses() {
       const list = expenses.map(e => ({
         id: e.id,
         desc: e.desc,
         category: e.category,
         amount: Number(e.amount),
+        date: e.date,
         dateLabel: formatDateBR(e.date),
         isCard: false
       }));
@@ -1004,28 +1197,30 @@
       renderOverview();
       renderCardTab();
       renderInvestmentsTab();
+      renderGoalsTab();
     }
 
     function renderOverview() {
+      const totalIncome = currentSalary + currentExtra;
       const allExpenses = getCombinedMonthExpenses();
       const totalSpent = allExpenses.reduce((sum, i) => sum + i.amount, 0);
       const monthInvested = getMonthNetInvested();
-      const balance = currentSalary - totalSpent - monthInvested;
-      const pct = currentSalary > 0 ? Math.min(100, Math.round((totalSpent / currentSalary) * 100)) : 0;
+      const balance = totalIncome - totalSpent - monthInvested;
+      const pct = totalIncome > 0 ? Math.min(100, Math.round((totalSpent / totalIncome) * 100)) : 0;
 
+      document.getElementById('totalIncomeLabel').textContent = `Total: ${formatBRL(totalIncome)}`;
       document.getElementById('totalSpentEl').textContent = formatBRL(totalSpent);
       document.getElementById('investedMonthCardEl').textContent = formatBRL(monthInvested);
       document.getElementById('progressBar').style.width = `${pct}%`;
-      document.getElementById('progressLabel').textContent = `${pct}% do salário gasto`;
+      document.getElementById('progressLabel').textContent = `${pct}% das entradas gastas`;
 
       const balEl = document.getElementById('balanceEl');
       balEl.textContent = formatBRL(balance);
       balEl.className = `font-display text-2xl font-bold ${balance >= 0 ? 'text-mint' : 'text-roseSoft'}`;
       document.getElementById('balanceHint').textContent = balance >= 0
         ? 'Livre após gastos e aportes'
-        : 'Atenção: você passou do salário neste mês';
+        : 'Atenção: você passou das entradas neste mês';
 
-      // Filtro da tabela
       const search = document.getElementById('searchInput').value.toLowerCase();
       const catFilter = document.getElementById('filterCategory').value;
       const filtered = allExpenses.filter(i => {
@@ -1052,11 +1247,63 @@
           <td class="py-3 text-right">
             ${item.isCard
               ? `<span class="text-[11px] text-white/30">aba Cartão</span>`
-              : `<button data-del-exp="${item.id}" class="text-white/40 hover:text-roseSoft transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>`
+              : `<div class="inline-flex items-center gap-2">
+                  <button data-edit-exp="${item.id}" title="Editar" class="text-white/40 hover:text-butter transition"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                  <button data-del-exp="${item.id}" title="Excluir" class="text-white/40 hover:text-roseSoft transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>`
             }
           </td>
         `;
         tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll('[data-edit-exp]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = expenses.find(e => e.id === btn.dataset.editExp);
+          if (!item) return;
+          openEditModal(
+            'Editar Gasto',
+            `
+              <div>
+                <label class="block text-xs text-white/60 mb-1">Descrição</label>
+                <input name="desc" required value="${item.desc.replace(/"/g, '&quot;')}" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs text-white/60 mb-1">Valor (R$)</label>
+                  <input name="amount" type="number" step="0.01" min="0.01" required value="${item.amount}" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs text-white/60 mb-1">Data</label>
+                  <input name="date" type="date" required value="${item.date}" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs text-white/60 mb-1">Categoria</label>
+                <select name="category" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm">
+                  ${buildCategoryOptions(item.category)}
+                </select>
+              </div>
+            `,
+            async (fd) => {
+              const updated = {
+                desc: fd.get('desc').trim(),
+                amount: parseFloat(fd.get('amount')),
+                date: fd.get('date'),
+                category: fd.get('category'),
+                monthKey: fd.get('date').slice(0, 7)
+              };
+              await updateDoc(doc(db, 'users', currentUser.uid, 'expenses', item.id), updated);
+              if (updated.monthKey === currentMonth) {
+                Object.assign(item, updated);
+              } else {
+                expenses = expenses.filter(e => e.id !== item.id);
+              }
+              setSyncText('Gasto atualizado');
+              renderOverview();
+            }
+          );
+        });
       });
 
       tbody.querySelectorAll('[data-del-exp]').forEach(btn => {
@@ -1069,11 +1316,11 @@
         });
       });
 
-      renderMainChart(allExpenses, totalSpent, monthInvested, balance);
+      renderMainChart(allExpenses, totalIncome, totalSpent, monthInvested, balance);
       lucide.createIcons();
     }
 
-    function renderMainChart(allExpenses, totalSpent, monthInvested, balance) {
+    function renderMainChart(allExpenses, totalIncome, totalSpent, monthInvested, balance) {
       const ctx = document.getElementById('mainChart').getContext('2d');
       if (mainChart) mainChart.destroy();
 
@@ -1107,10 +1354,10 @@
         mainChart = new Chart(ctx, {
           type: 'bar',
           data: {
-            labels: ['Salário', 'Gastos', 'Guardado', 'Saldo'],
+            labels: ['Entradas', 'Gastos', 'Guardado', 'Saldo'],
             datasets: [{
               label: 'R$',
-              data: [currentSalary, totalSpent, Math.max(0, monthInvested), Math.max(0, balance)],
+              data: [totalIncome, totalSpent, Math.max(0, monthInvested), Math.max(0, balance)],
               backgroundColor: ['#C4B5FD', '#FDBA94', '#86EFAC', balance >= 0 ? '#FDE047' : '#FDA4AF'],
               borderRadius: 10
             }]
@@ -1154,10 +1401,69 @@
           <td class="py-3 pr-3 text-white/50 text-xs">${formatMonthLabel(inst.firstMonth)}</td>
           <td class="py-3 pr-3 text-right font-display font-semibold text-white">${formatBRL(inst.totalAmount)}</td>
           <td class="py-3 text-right">
-            <button data-del-inst="${inst.id}" class="text-white/40 hover:text-roseSoft transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            <div class="inline-flex items-center gap-2">
+              <button data-edit-inst="${inst.id}" title="Editar" class="text-white/40 hover:text-butter transition"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+              <button data-del-inst="${inst.id}" title="Excluir" class="text-white/40 hover:text-roseSoft transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            </div>
           </td>
         `;
         tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll('[data-edit-inst]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = installments.find(i => i.id === btn.dataset.editInst);
+          if (!item) return;
+          openEditModal(
+            'Editar Parcelamento',
+            `
+              <div>
+                <label class="block text-xs text-white/60 mb-1">Descrição</label>
+                <input name="desc" required value="${item.desc.replace(/"/g, '&quot;')}" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs text-white/60 mb-1">Valor Total (R$)</label>
+                  <input name="totalAmount" type="number" step="0.01" min="0.01" required value="${item.totalAmount}" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs text-white/60 mb-1">Parcelas</label>
+                  <input name="totalParts" type="number" min="1" max="48" required value="${item.totalParts}" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs text-white/60 mb-1">Cartão</label>
+                  <input name="cardName" required value="${(item.cardName || 'Cartão').replace(/"/g, '&quot;')}" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs text-white/60 mb-1">1ª Parcela em</label>
+                  <input name="firstMonth" type="month" required value="${item.firstMonth}" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs text-white/60 mb-1">Categoria</label>
+                <select name="category" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm">
+                  ${buildCategoryOptions(item.category)}
+                </select>
+              </div>
+            `,
+            async (fd) => {
+              const updated = {
+                desc: fd.get('desc').trim(),
+                totalAmount: parseFloat(fd.get('totalAmount')),
+                totalParts: parseInt(fd.get('totalParts')),
+                cardName: fd.get('cardName').trim() || 'Cartão',
+                firstMonth: fd.get('firstMonth'),
+                category: fd.get('category')
+              };
+              await updateDoc(doc(db, 'users', currentUser.uid, 'installments', item.id), updated);
+              Object.assign(item, updated);
+              setSyncText('Parcelamento atualizado');
+              renderAll();
+            }
+          );
+        });
       });
 
       tbody.querySelectorAll('[data-del-inst]').forEach(btn => {
@@ -1247,10 +1553,68 @@
             ${isResgate ? '-' : '+'}${formatBRL(inv.amount)}
           </td>
           <td class="py-3 text-right">
-            <button data-del-inv="${inv.id}" class="text-white/40 hover:text-roseSoft transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            <div class="inline-flex items-center gap-2">
+              <button data-edit-inv="${inv.id}" title="Editar" class="text-white/40 hover:text-butter transition"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+              <button data-del-inv="${inv.id}" title="Excluir" class="text-white/40 hover:text-roseSoft transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            </div>
           </td>
         `;
         tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll('[data-edit-inv]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = investments.find(i => i.id === btn.dataset.editInv);
+          if (!item) return;
+          openEditModal(
+            'Editar Movimentação',
+            `
+              <div>
+                <label class="block text-xs text-white/60 mb-1">Descrição</label>
+                <input name="desc" required value="${item.desc.replace(/"/g, '&quot;')}" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs text-white/60 mb-1">Valor (R$)</label>
+                  <input name="amount" type="number" step="0.01" min="0.01" required value="${item.amount}" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs text-white/60 mb-1">Data</label>
+                  <input name="date" type="date" required value="${item.date}" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs text-white/60 mb-1">Tipo</label>
+                  <select name="type" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm">
+                    <option value="aporte" ${item.type === 'aporte' ? 'selected' : ''}>Aporte (Guardar)</option>
+                    <option value="resgate" ${item.type === 'resgate' ? 'selected' : ''}>Resgate (Retirar)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs text-white/60 mb-1">Categoria</label>
+                  <select name="category" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm">
+                    ${buildCategoryOptions(item.category, ['Reserva', 'Renda Fixa / CDI', 'Ações / FIIs', 'Cripto', 'Outros'])}
+                  </select>
+                </div>
+              </div>
+            `,
+            async (fd) => {
+              const updated = {
+                desc: fd.get('desc').trim(),
+                amount: parseFloat(fd.get('amount')),
+                date: fd.get('date'),
+                type: fd.get('type'),
+                category: fd.get('category'),
+                monthKey: fd.get('date').slice(0, 7)
+              };
+              await updateDoc(doc(db, 'users', currentUser.uid, 'investments', item.id), updated);
+              Object.assign(item, updated);
+              setSyncText('Movimentação atualizada');
+              renderAll();
+            }
+          );
+        });
       });
 
       tbody.querySelectorAll('[data-del-inv]').forEach(btn => {
@@ -1263,7 +1627,6 @@
         });
       });
 
-      // Gráfico de distribuição por categoria
       const totals = {};
       investments.forEach(i => {
         const val = i.type === 'resgate' ? -Number(i.amount) : Number(i.amount);
@@ -1293,6 +1656,165 @@
             legend: { position: 'bottom', labels: { color: '#D4D0DC', boxWidth: 12, padding: 14 } }
           }
         }
+      });
+
+      lucide.createIcons();
+    }
+
+    function renderGoalsTab() {
+      const totalTarget = goals.reduce((s, g) => s + Number(g.targetAmount || 0), 0);
+      const totalSaved = goals.reduce((s, g) => s + Number(g.savedAmount || 0), 0);
+      const remaining = Math.max(0, totalTarget - totalSaved);
+      const overallPct = totalTarget > 0 ? Math.min(100, Math.round((totalSaved / totalTarget) * 100)) : 0;
+
+      document.getElementById('goalsTotalTargetEl').textContent = formatBRL(totalTarget);
+      document.getElementById('goalsTotalSavedEl').textContent = formatBRL(totalSaved);
+      document.getElementById('goalsProgressTextEl').textContent = `${overallPct}% concluído`;
+      document.getElementById('goalsRemainingEl').textContent = formatBRL(remaining);
+      document.getElementById('goalsCountEl').textContent = `${goals.filter(g => !g.done).length} metas ativas`;
+
+      const container = document.getElementById('goalsList');
+      container.innerHTML = '';
+      document.getElementById('emptyGoalsMsg').classList.toggle('hidden', goals.length > 0);
+
+      goals.forEach(g => {
+        const pct = g.targetAmount > 0 ? Math.min(100, Math.round((Number(g.savedAmount) / Number(g.targetAmount)) * 100)) : 0;
+        const falta = Math.max(0, Number(g.targetAmount) - Number(g.savedAmount));
+        const isCompra = g.type === 'compra';
+        const card = document.createElement('div');
+        card.className = `glass rounded-3xl p-5 flex flex-col justify-between ${g.done ? 'border-mint/40 opacity-85' : ''}`;
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider ${isCompra ? 'bg-butter/15 text-butter' : 'bg-lavender/15 text-lavender'}">
+                  ${isCompra ? 'Compra Prevista' : 'Meta'}
+                </span>
+                ${g.done ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-mint/15 text-mint">Concluída</span>` : ''}
+              </div>
+              <div class="inline-flex items-center gap-1.5 shrink-0">
+                <button data-edit-goal="${g.id}" title="Editar" class="text-white/40 hover:text-butter transition"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                <button data-del-goal="${g.id}" title="Excluir" class="text-white/40 hover:text-roseSoft transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+            <h3 class="font-display text-base font-bold text-white">${g.title}</h3>
+            ${g.deadline ? `<p class="text-[11px] text-white/40 mt-0.5">Prazo: ${formatMonthLabel(g.deadline)}</p>` : ''}
+            <div class="mt-4">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="text-mint font-semibold">${formatBRL(g.savedAmount)}</span>
+                <span class="text-white/50">de ${formatBRL(g.targetAmount)} (${pct}%)</span>
+              </div>
+              <div class="h-2.5 w-full rounded-full bg-white/10 overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-300 ${g.done ? 'bg-mint' : 'bg-gradient-to-r from-peach via-butter to-mint'}" style="width: ${pct}%"></div>
+              </div>
+              <p class="text-[11px] text-white/50 mt-1.5">${g.done ? 'Objetivo atingido!' : `Faltam ${formatBRL(falta)}`}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 mt-4 pt-3 border-t border-white/5">
+            <button data-add-goal="${g.id}" class="flex-1 py-1.5 rounded-xl bg-mint/15 hover:bg-mint/25 text-mint text-xs font-semibold transition">
+              + Adicionar valor
+            </button>
+            <button data-toggle-goal="${g.id}" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-white/70 text-xs font-medium transition">
+              ${g.done ? 'Reabrir' : 'Concluir'}
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll('[data-add-goal]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const g = goals.find(x => x.id === btn.dataset.addGoal);
+          if (!g) return;
+          const valStr = prompt(`Quanto você quer adicionar em "${g.title}"? (R$)`, '100');
+          if (!valStr) return;
+          const val = parseFloat(valStr.replace(',', '.'));
+          if (isNaN(val) || val <= 0) return;
+          const newSaved = Number(g.savedAmount) + val;
+          const newDone = newSaved >= Number(g.targetAmount);
+          await updateDoc(doc(db, 'users', currentUser.uid, 'goals', g.id), {
+            savedAmount: newSaved,
+            done: newDone
+          });
+          g.savedAmount = newSaved;
+          g.done = newDone;
+          setSyncText('Meta atualizada');
+          renderGoalsTab();
+        });
+      });
+
+      container.querySelectorAll('[data-toggle-goal]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const g = goals.find(x => x.id === btn.dataset.toggleGoal);
+          if (!g) return;
+          const newDone = !g.done;
+          await updateDoc(doc(db, 'users', currentUser.uid, 'goals', g.id), { done: newDone });
+          g.done = newDone;
+          renderGoalsTab();
+        });
+      });
+
+      container.querySelectorAll('[data-edit-goal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const g = goals.find(x => x.id === btn.dataset.editGoal);
+          if (!g) return;
+          openEditModal(
+            'Editar Meta',
+            `
+              <div>
+                <label class="block text-xs text-white/60 mb-1">Título</label>
+                <input name="title" required value="${g.title.replace(/"/g, '&quot;')}" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs text-white/60 mb-1">Tipo</label>
+                <select name="type" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm">
+                  <option value="meta" ${g.type === 'meta' ? 'selected' : ''}>Meta (Juntar dinheiro)</option>
+                  <option value="compra" ${g.type === 'compra' ? 'selected' : ''}>Compra Prevista do Ano</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs text-white/60 mb-1">Valor Alvo (R$)</label>
+                  <input name="targetAmount" type="number" step="0.01" min="0.01" required value="${g.targetAmount}" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs text-white/60 mb-1">Já tenho (R$)</label>
+                  <input name="savedAmount" type="number" step="0.01" min="0" required value="${g.savedAmount}" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs text-white/60 mb-1">Prazo (opcional)</label>
+                <input name="deadline" type="month" value="${g.deadline || ''}" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm" />
+              </div>
+            `,
+            async (fd) => {
+              const targetAmount = parseFloat(fd.get('targetAmount'));
+              const savedAmount = parseFloat(fd.get('savedAmount')) || 0;
+              const updated = {
+                title: fd.get('title').trim(),
+                type: fd.get('type'),
+                targetAmount,
+                savedAmount,
+                deadline: fd.get('deadline') || '',
+                done: savedAmount >= targetAmount
+              };
+              await updateDoc(doc(db, 'users', currentUser.uid, 'goals', g.id), updated);
+              Object.assign(g, updated);
+              setSyncText('Meta atualizada');
+              renderGoalsTab();
+            }
+          );
+        });
+      });
+
+      container.querySelectorAll('[data-del-goal]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          if (!confirm('Excluir esta meta?')) return;
+          const id = btn.dataset.delGoal;
+          await deleteDoc(doc(db, 'users', currentUser.uid, 'goals', id));
+          goals = goals.filter(x => x.id !== id);
+          renderGoalsTab();
+        });
       });
 
       lucide.createIcons();
